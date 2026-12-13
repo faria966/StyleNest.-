@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleNest | Pakistani Fashion & Lifestyle</title>
+<style>
+:root{--navy:#14243d;--navy2:#203653;--pink:#d98ca5;--rose:#f4dce5;--cream:#fffaf7;--gold:#c7a46a;--ink:#263246;--muted:#788292;--line:#eadfe2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{background:var(--navy);color:#fff;padding:10px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.4px}
+header{background:#fff;display:flex;align-items:center;justify-content:space-between;padding:18px 5%;gap:18px;position:sticky;top:0;z-index:10;box-shadow:0 3px 18px #14243d0d}
+.logo{font-family:Georgia,serif;font-size:28px;color:var(--navy);font-weight:bold;letter-spacing:1px}.logo span{color:var(--pink)}
+.header-actions{display:flex;align-items:center;gap:10px}.header-actions button,.primary{border:0;border-radius:22px;padding:11px 17px;background:var(--navy);color:#fff}.header-actions button.light{background:var(--rose);color:var(--navy)}
+.search{width:min(360px,35vw);border:1px solid var(--line);border-radius:25px;padding:11px 16px;outline:none}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 110px)}
+.sidebar{background:var(--navy);color:#fff;padding:26px 16px;position:sticky;top:75px;height:calc(100vh - 75px);overflow:auto}
+.side-title{font-family:Georgia,serif;font-size:20px;color:#f5dce5;padding:0 12px 18px;border-bottom:1px solid #ffffff25;margin-bottom:14px}
+.nav-group{margin:13px 0}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#d8b6c3;padding:8px 12px}
+.nav-item{display:block;width:100%;text-align:left;background:transparent;color:#edf1f6;border:0;padding:10px 12px;border-radius:9px;font-size:13px;margin:2px 0}
+.nav-item:hover,.nav-item.active{background:#ffffff1b;color:#fff}
+main{padding:26px 3.5%;min-width:0}.hero{min-height:270px;border-radius:18px;padding:38px 5%;display:flex;align-items:center;background:linear-gradient(110deg,#f5e3e9,#fff8f4 60%,#e8d4dc);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #c58ba044;border-radius:50%;right:7%;top:10px;box-shadow:0 0 0 25px #c58ba011,0 0 0 50px #c58ba00a}
+.hero-copy{max-width:520px;position:relative;z-index:1}.eyebrow{color:#a65e79;letter-spacing:2px;text-transform:uppercase;font-size:11px;font-weight:bold}
+h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,55px);line-height:1.05;color:var(--navy);margin:12px 0}
+.hero p{color:#5e6876;line-height:1.7;max-width:470px;font-size:14px}.hero .primary{margin-top:8px;background:var(--pink)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 30px}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-size:12px;color:#526072}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 16px}
+.section-head h2{font-family:Georgia,serif;color:var(--navy);font-size:27px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.category-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid #e6d5dc;background:#fff;color:var(--navy);border-radius:20px;padding:8px 13px;font-size:12px}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0;transition:.2s}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #14243d12}
+.product-image{height:205px;background:linear-gradient(145deg,#f8edf1,#f4e5dc);display:flex;align-items:center;justify-content:center;position:relative;color:#a27a89;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.placeholder{text-align:center;padding:15px;font-size:12px;line-height:1.6}.placeholder b{display:block;font-family:Georgia,serif;font-size:18px;color:#875b6d;margin-bottom:5px}
+.tag{position:absolute;top:10px;left:10px;background:#fff;color:#a35e78;border-radius:15px;padding:5px 9px;font-size:10px}
+.product-info{padding:13px}.product-info h3{font-size:13px;margin:0 0 6px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:11px;color:var(--muted);margin-bottom:8px}.price{font-weight:bold;color:#263246;font-size:14px}.old-price{text-decoration:line-through;color:#9aa1aa;font-weight:normal;font-size:11px;margin-left:6px}
+.product-actions{display:flex;gap:7px;margin-top:10px}.product-actions button{flex:1;border:0;border-radius:7px;padding:8px 5px;font-size:11px}.add{background:var(--navy);color:#fff}.view{background:var(--rose);color:var(--navy)}
+.empty-note{background:#fff;border:1px dashed #d8bdc8;padding:18px;border-radius:12px;color:#7b6570;font-size:13px;margin:15px 0}
+footer{background:var(--navy);color:#dce3ed;padding:35px 5%;margin-top:45px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+.modal-backdrop{position:fixed;inset:0;background:#0b1729a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
+.modal{background:#fff;border-radius:16px;padding:23px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.modal h2{font-family:Georgia,serif;color:var(--navy);margin:0 0 16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.field label{font-size:11px;color:#647084}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0;background:#fff}.field textarea{min-height:75px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.secondary{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:20px;padding:10px 16px}
+.admin-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0}.admin-panel h3{font-family:Georgia,serif;color:var(--navy);margin:0 0 8px}
+.small{font-size:11px;color:var(--muted);line-height:1.6}.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.cart-count{background:var(--pink);color:#fff;border-radius:50%;padding:2px 6px;font-size:10px;margin-left:3px}
+.mobile-menu{display:none}
+@media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:210px 1fr}}
+@media(max-width:720px){header{padding:13px 4%;flex-wrap:wrap}.logo{font-size:23px}.search{order:3;width:100%}.layout{display:block}.sidebar{position:relative;top:auto;height:auto;padding:12px;display:flex;overflow-x:auto;gap:5px}.side-title,.nav-label{display:none}.nav-group{display:flex;margin:0;gap:5px}.nav-item{white-space:nowrap;width:auto;padding:9px 12px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{height:165px}.trust{grid-template-columns:repeat(2,1fr)}main{padding:17px 4%}.hero{padding:28px 7%;min-height:250px}.hero:after{right:-100px}.section-head h2{font-size:23px}}
+@media(max-width:390px){.product-grid{grid-template-columns:1fr 1fr}.product-image{height:140px}.header-actions button{padding:9px 11px;font-size:11px}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><span>PAKISTANI FASHION • EVERYDAY ELEGANCE</span><span>Cash on Delivery | Easy Returns | Nationwide Delivery</span></div>
+<header>
+  <div class="logo">Style<span>Nest</span></div>
+  <input class="search" id="searchBox" placeholder="Search products, categories..." oninput="renderProducts()">
+  <div class="header-actions">
+    <button class="light" onclick="openCart()">Bag <span id="cartCount" class="cart-count">0</span></button>
+    <button onclick="openAdminLogin()">Owner</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-title">Shop Collection</div>
+  <div id="sideNav"></div>
+</aside>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow">A curated Pakistani collection</div><h1>Style that feels<br>like you.</h1><p>Discover clothing, shoes, jewellery, beauty and occasion wear. Your collection, your style, all in one place.</p><button class="primary" onclick="selectCategory('Women')">Explore Collection</button></div>
+  </section>
+  <div class="trust"><div>✦ Free Delivery Offers</div><div>✦ Easy Returns</div><div>✦ Cash on Delivery</div><div>✦ Secure Checkout</div></div>
+  <section id="adminPanel" class="admin-panel">
+    <h3>Owner Studio</h3>
+    <p class="small">Add your own product photos, update prices and stock, or lock the collection when you finish. This single-file demo saves changes in this browser only.</p>
+    <div class="admin-tools"><button class="primary" onclick="openProductEditor()">＋ Add Product</button><button class="secondary" onclick="toggleLock()" id="lockButton">Lock Image Editing</button><button class="secondary" onclick="changePassword()">Change Owner Password</button><button class="secondary" onclick="ownerLogout()">Log out</button></div>
+    <div id="lockStatus" class="small"></div>
+  </section>
+  <div class="section-head"><div><h2 id="sectionTitle">Shop the Collection</h2><p id="sectionSubtitle">Explore our categories and find your favourites.</p></div><span class="small" id="productCount"></span></div>
+  <div class="category-chips" id="subCategoryChips"></div>
+  <div class="empty-note" id="emptyNote">Choose a category to explore. Each main collection includes 50 product slots ready for your own photos and product details.</div>
+  <div class="product-grid" id="productGrid"></div>
+</main>
+</div>
+<footer><div><div class="logo" style="color:white">Style<span>Nest</span></div><p>Pakistani fashion and lifestyle collection.</p></div><div>Customer Care<br><br>Delivery Information<br>Returns & Exchanges<br>Contact Us</div><div>Follow the Collection<br><br>Instagram · Facebook · Pinterest</div></footer>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modalContent"></div></div>
+<script>
+const categories={
+"Women":["Maxi","Kurti","Saree","Tops & T-shirts","Jeans","Lehenga","Western"],
+"Men":["T-shirt","Shirt","Jeans","Kurta","Jacket"],
+"Girls":["Frock","Top","Jeans","Skirt","Dress"],
+"Boys":["T-shirt","Shirt","Jeans","Shorts"],
+"Kids":["Infant Set","Hoodie","Sleepwear"],
+"Shoes":["Heels","Flats","Sandals","Sneakers","Sports Shoes","Slippers & Slides","Khussa","Formal Shoes","Casual Shoes"],
+"Jewellery":["Earrings","Studs","Jhumkas","Necklaces","Korean Minimal","Pearl Jewellery","Rings","Bracelets","Bangles","Anklets","Bridal Sets","Pendants","Hair Accessories"],
+"Cosmetics":["Foundation","Concealer","Lipstick","Lip Gloss","Blush","Mascara","Eyeliner","Eyeshadow","Makeup Kits","Brushes"],
+"Skincare":["Face Wash","Moisturizer","Serums","Sunscreen","Face Masks"],
+"Perfumes":["Women","Men","Unisex","Body Mists","Gift Sets"],
+"Bridal & Events":["Nikkah","Mehndi","Mayun","Barat","Walima","Engagement","Reception","Wedding Guest"],
+"Sale":["Women Sale","Men Sale","Shoes Sale","Beauty Sale","Accessories Sale"]
+};
+const mainCats=Object.keys(categories);
+let products=JSON.parse(localStorage.getItem('stylenest_products')||'null');
+if(!products){products=[];mainCats.forEach(cat=>{for(let i=1;i<=50;i++){let subs=categories[cat];products.push({id:cat.replace(/\W/g,'')+'-'+i,category:cat,subcategory:subs[(i-1)%subs.length],name:cat+' Collection Item '+String(i).padStart(2,'0'),price:0,mrp:0,stock:10,size:'Standard',description:'Add your product description.',image:'',sale:false,placeholder:true});}});save();}
+let activeCategory='Women',activeSub='All',cart=[],owner=false,imagesLocked=localStorage.getItem('stylenest_locked')==='true';
+function save(){localStorage.setItem('stylenest_products',JSON.stringify(products));}
+function buildNav(){let el=document.getElementById('sideNav');el.innerHTML='';mainCats.forEach(cat=>{let wrap=document.createElement('div');wrap.className='nav-group';let b=document.createElement('button');b.className='nav-item'+(cat===activeCategory?' active':'');b.textContent=cat;b.onclick=()=>selectCategory(cat);wrap.appendChild(b);el.appendChild(wrap);});}
+function selectCategory(cat){activeCategory=cat;activeSub='All';buildNav();renderProducts();window.scrollTo({top:0,behavior:'smooth'});}
+function renderProducts(){
+ let query=(document.getElementById('searchBox').value||'').toLowerCase();
+ let subs=categories[activeCategory]||[];
+ document.getElementById('sectionTitle').textContent=activeCategory==='Women'?'Women Collection':activeCategory+' Collection';
+ document.getElementById('sectionSubtitle').textContent='50 ready-made product slots. Upload your own photos and set your prices.';
+ let chip=document.getElementById('subCategoryChips');chip.innerHTML='';
+ ['All',...subs].forEach(s=>{let b=document.createElement('button');b.className='chip'+(activeSub===s?' active':'');b.textContent=s;b.onclick=()=>{activeSub=s;renderProducts();};chip.appendChild(b);});
+ let list=products.filter(p=>p.category===activeCategory&&(activeSub==='All'||p.subcategory===activeSub)&&(!query||(p.name+' '+p.category+' '+p.subcategory).toLowerCase().includes(query)));
+ document.getElementById('productCount').textContent=list.length+' items';
+ document.getElementById('emptyNote').style.display=list.length?'none':'block';
+ document.getElementById('productGrid').innerHTML=list.map(p=>`
+ <article class="product-card">
+ <div class="product-image">${p.image?`<img src="${p.image}" alt="${esc(p.name)}">`:`<div class="placeholder"><b>Your Photo Here</b>Image slot ${p.id.split('-').pop()}<br>Upload from Owner Studio</div>`}${p.sale?'<span class="tag">SALE</span>':''}</div>
+ <div class="product-info"><h3>${esc(p.name)}</h3><div class="meta">${esc(p.subcategory)} · ${p.stock>0?'In Stock':'Out of Stock'}</div><div class="price">${p.price>0?'Rs. '+Number(p.price).toLocaleString():'Price to be added'} ${p.mrp>p.price?`<span class="old-price">Rs. ${Number(p.mrp).toLocaleString()}</span>`:''}</div>
+ <div class="product-actions"><button class="add" onclick="addToCart('${p.id}')">Add to Bag</button><button class="view" onclick="viewProduct('${p.id}')">Details</button></div>
+ ${owner?`<div class="product-actions"><button class="view" onclick="editProduct('${p.id}')">Edit</button></div>`:''}
+ </div></article>`).join('');
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showModal(content){document.getElementById('modalContent').innerHTML=content;document.getElementById('modalBackdrop').style.display='flex';}
+function closeModal(){document.getElementById('modalBackdrop').style.display='none';}
+document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal();});
+function openAdminLogin(){if(owner){document.getElementById('adminPanel').style.display='block';return;}if(!localStorage.getItem('stylenest_owner_pass')){showModal(`<h2>Create Owner Login</h2><p class="small">First-time setup. Choose a password for this browser.</p><div class="field"><label>Owner username</label><input id="ownerUser" value="owner"></div><div class="field"><label>Create password</label><input id="ownerPass" type="password"></div><div class="modal-actions"><button class="primary" onclick="setupOwner()">Create Login</button></div>`);}else{showModal(`<h2>Owner Login</h2><div class="field"><label>Username</label><input id="loginUser" value="owner"></div><div class="field"><label>Password</label><input id="loginPass" type="password"></div><div class="modal-actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="loginOwner()">Log In</button></div>`);}}
+function setupOwner(){let u=document.getElementById('ownerUser').value.trim(),p=document.getElementById('ownerPass').value;if(!u||p.length<6){alert('Username add karein. Password kam az kam 6 characters ka ho.');return;}localStorage.setItem('stylenest_owner_user',u);localStorage.setItem('stylenest_owner_pass',p);owner=true;closeModal();showAdmin();}
+function loginOwner(){if(document.getElementById('loginUser').value===localStorage.getItem('stylenest_owner_user')&&document.getElementById('loginPass').value===localStorage.getItem('stylenest_owner_pass')){owner=true;closeModal();showAdmin();}else alert('Login details match nahi karte.');}
+function showAdmin(){document.getElementById('adminPanel').style.display='block';document.getElementById('lockStatus').textContent=imagesLocked?'Image editing is LOCKED. Unlock it to edit products.':'Image editing is UNLOCKED.';document.getElementById('lockButton').textContent=imagesLocked?'Unlock Image Editing':'Lock Image Editing';renderProducts();document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});}
+function ownerLogout(){owner=false;document.getElementById('adminPanel').style.display='none';renderProducts();}
+function toggleLock(){if(!owner)return;imagesLocked=!imagesLocked;localStorage.setItem('stylenest_locked',String(imagesLocked));showAdmin();}
+function changePassword(){showModal(`<h2>Change Owner Password</h2><div class="field"><label>New password, at least 6 characters</label><input id="newPass" type="password"></div><div class="modal-actions"><button class="primary" onclick="savePassword()">Save Password</button></div>`);}
+function savePassword(){let p=document.getElementById('newPass').value;if(p.length<6){alert('Password kam az kam 6 characters ka hona chahiye.');return;}localStorage.setItem('stylenest_owner_pass',p);closeModal();alert('Password updated on this browser.');}
+function openProductEditor(){if(!owner||imagesLocked){alert('Pehle owner login karein aur image editing unlock karein.');return;}showProductForm(null);}
+function editProduct(id){if(!owner||imagesLocked){alert('Image editing locked hai.');return;}showProductForm(id);}
+function showProductForm(id){let p=id?products.find(x=>x.id===id):{id:'',category:activeCategory,subcategory:categories[activeCategory][0],name:'',price:'',mrp:'',stock:10,size:'Standard',description:'',image:'',sale:false};let opts=mainCats.map(c=>`<option ${p.category===c?'selected':''}>${c}</option>`).join('');let subopts=(categories[p.category]||[]).map(s=>`<option ${p.subcategory===s?'selected':''}>${s}</option>`).join('');
+showModal(`<h2>${id?'Edit Product':'Add Product'}</h2><div class="form-grid"><div class="field"><label>Product name</label><input id="pName" value="${esc(p.name)}"></div><div class="field"><label>Category</label><select id="pCat" onchange="updateSubOptions()">${opts}</select></div><div class="field"><label>Subcategory</label><select id="pSub">${subopts}</select></div><div class="field"><label>Selling price (Rs.)</label><input id="pPrice" type="number" min="0" value="${p.price||''}"></div><div class="field"><label>Original / MRP (Rs.)</label><input id="pMrp" type="number" min="0" value="${p.mrp||''}"></div><div class="field"><label>Stock quantity</label><input id="pStock" type="number" min="0" value="${p.stock}"></div><div class="field"><label>Size</label><input id="pSize" value="${esc(p.size)}"></div><div class="field"><label>Product photo</label><input id="pImage" type="file" accept="image/*" onchange="previewUpload(event)"></div></div><div class="field"><label>Description</label><textarea id="pDesc">${esc(p.description)}</textarea></div><label class="small"><input id="pSale" type="checkbox" ${p.sale?'checked':''}> Mark as sale item</label><div class="small" id="uploadHint">Upload your own Pakistani fashion/product photo. Image is saved in this browser.</div><div class="modal-actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveProduct('${id||''}')">Save Product</button></div>`);
+window.currentUpload='';}
+function updateSubOptions(){let cat=document.getElementById('pCat').value;document.getElementById('pSub').innerHTML=categories[cat].map(s=>`<option>${s}</option>`).join('');}
+function previewUpload(e){let f=e.target.files[0];if(!f)return;if(f.size>1800000){alert('Please choose an image under 1.8 MB for this browser-based version.');e.target.value='';return;}let r=new FileReader();r.onload=()=>{window.currentUpload=r.result;document.getElementById('uploadHint').textContent='Photo selected. Save Product to apply it.';};r.readAsDataURL(f);}
+function saveProduct(id){if(!owner||imagesLocked)return;let old=id?products.find(x=>x.id===id):null;let p={id:id||('custom-'+Date.now()),category:document.getElementById('pCat').value,subcategory:document.getElementById('pSub').value,name:document.getElementById('pName').value.trim(),price:Number(document.getElementById('pPrice').value)||0,mrp:Number(document.getElementById('pMrp').value)||0,stock:Number(document.getElementById('pStock').value)||0,size:document.getElementById('pSize').value,description:document.getElementById('pDesc').value,image:window.currentUpload||(old?old.image:''),sale:document.getElementById('pSale').checked,placeholder:false};if(!p.name){alert('Product name likhein.');return;}if(old)products=products.map(x=>x.id===id?p:x);else products.unshift(p);save();closeModal();renderProducts();}
+function viewProduct(id){let p=products.find(x=>x.id===id);showModal(`<h2>${esc(p.name)}</h2>${p.image?`<img src="${p.image}" style="width:100%;max-height:240px;object-fit:contain;border-radius:10px">`:''}<p class="small">${esc(p.category)} / ${esc(p.subcategory)}</p><p>${esc(p.description)}</p><p><b>${p.price?'Rs. '+Number(p.price).toLocaleString():'Price to be announced'}</b></p><p class="small">Size: ${esc(p.size)} · ${p.stock>0?'In Stock':'Out of Stock'}</p><div class="modal-actions"><button class="primary" onclick="addToCart('${p.id}');closeModal()">Add to Bag</button></div>`);}
+function addToCart(id){let p=products.find(x=>x.id===id);if(!p||p.stock<1||p.price<=0){alert('Is product ki price ya stock abhi set nahi hui.');return;}let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);}
+function openCart(){let rows=cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<p>${esc(p.name)} × ${x.qty} <b>Rs. ${(p.price*x.qty).toLocaleString()}</b></p>`}).join('');let total=cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0);showModal(`<h2>Your Shopping Bag</h2>${rows||'<p class="small">Your bag is empty.</p>'}<hr><p><b>Total: Rs. ${total.toLocaleString()}</b></p><p class="small">Checkout is a front-end preview. Connect a secure backend and payment provider before accepting real orders or payments.</p><div class="field"><label>Customer name</label><input placeholder="Your full name"></div><div class="field"><label>Mobile number</label><input placeholder="03XX XXXXXXX"></div><div class="field"><label>Delivery address</label><textarea placeholder="Complete address"></textarea></div><div class="field"><label>Payment preference</label><select><option>Cash on Delivery</option><option>Bank transfer, arrange manually</option><option>Pay later</option></select></div><div class="modal-actions"><button class="secondary" onclick="cart=[];document.getElementById('cartCount').textContent='0';closeModal()">Clear Bag</button><button class="primary" onclick="alert('This demo does not submit real orders. Add a secure backend to enable checkout.')">Continue</button></div>`);}
+buildNav();renderProducts();
+</script>
+</body>
+</html>
